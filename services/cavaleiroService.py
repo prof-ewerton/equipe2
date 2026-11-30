@@ -58,4 +58,31 @@ def create(nome, nivel, possuiDragao, classe):
     finally:
         connection.close()
 
+
+def update(id, nome, nivel, possuiDragao, classe):
+
+    nome, nivel, possuiDragao, classe = validar_dados(
+        nome, nivel, possuiDragao, classe
+    )
+
+    connection = get_connection()
+
+    try:
+        cursor = connection.cursor()
+
+        cursor.execute("""
+            UPDATE cavaleiros
+            SET nome = ?,
+                nivel = ?,
+                possuiDragao = ?,
+                classe = ?
+            WHERE id = ?
+        """, (nome, nivel, possuiDragao, classe, id))
+
+        connection.commit()
+
+        return cursor.rowcount > 0
+
+    finally:
+        connection.close()
         
