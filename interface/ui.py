@@ -48,6 +48,8 @@ class Ui:
             print("= Dragão ==")
             print("1 - Cadastrar Dragão")
             print("2 - Deletar Dragão")
+            print("3 - Deletar grupo de dragões")
+            print("4 - Listar Dragões")
             print("0 - Sair")
             
             opcao = int(input("\nUsuário: ").strip())
@@ -94,7 +96,7 @@ class Ui:
                         print("\nDigite uma opção válida.")
                 
                 while True:
-                    t = input("\nO Dragão é de gelo, água ou ar? ").lower().strip()
+                    t = input("\nO Dragão é de gelo, fogo ou ar? ").lower().strip()
                     
                     if t == "gelo" or t == "fogo" or t == "ar":
                         tipo = t
@@ -106,11 +108,139 @@ class Ui:
                 service.create(dragon)
                     
             elif opcao == 2:
-                while true:
+                while True:
                     try:
                         id = int(input("Id do dragão a ser deletado: "))
+                        break
+                        
                     except:
                         print("Digite um número inteiro.")
+                        
+                service.delete(id)
+            
+            elif opcao == 3:
+                print("Atributos para exclusão em grupo: ")
+                print("| 1 - Tipo| 2 - Voador ou não | 3 - Idade |")
+                
+                while True:
+                    try:
+                        escolha = int(input("Usuário: "))
+                        
+                        if escolha == 1:
+                            tip = input("Tipo: **(gelo, fogo ou ar)** ")
+                                
+                            if tip == "gelo" or tip == "fogo" or tip == "ar":
+                                service.contar("tipo", tip, "")
+                                cont = int(input("Deseja continuar? (1 - sim / 2 - não): "))
+                                
+                                if cont == 1:
+                                    service.delete_by_type(tip)
+                                else:
+                                    print("Operação cancelada.")
+                                
+                                break
+                            else:
+                                print("Tipo inválido.")
+                            
+                        elif escolha == 2:
+                            print("Deletar que categoria?")
+                            print("| 1 - Voa | 2 - Não voa |")
+
+                            try:
+                                voo = int(input("Usuário: "))
+                            except ValueError:
+                                print("Digite um número inteiro.")
+
+                            if voo == 1:
+                                voador = True
+                            elif voo == 2:
+                                voador = False
+                            else:
+                                print("Opção inválida.")
+
+                            service.contar("voa", voador, "")
+                            
+                            cont = int(input("Deseja continuar? (1 - sim / 2 - não): "))
+
+                            if cont == 1:
+                                service.delete_by_flyer(voador)
+                            else:
+                                print("Operação cancelada.")
+
+                            break
+                            
+                        elif escolha == 3:
+                            while True:
+                                while True:
+                                    try:
+                                        valor = int(input("Idade: "))
+                                        break
+                                    except:
+                                        print("Digite um número inteiro.")
+                                    
+                                    if idade > 0:
+                                        break
+                                    else:
+                                        print("Digite um número maior que zero.")
+                                
+                                print("Como agrupar os Dragões por idade? ")
+                                print("| 1 - Maior que | 2 - Menor que | 3 - Igual |")
+                                
+                                try:
+                                    idads = int(input("Usuário: "))
+                                except:
+                                    print("Digite um número inteiro.")
+                                    
+                                if idads == 1:
+                                    service.contar("idade", valor, "maior que")
+                                    cont = int(input("Deseja continuar? (1 - sim / 2 - não)"))
+                                    
+                                    if cont == 1:
+                                        service.delete_by_age(valor, "maior que")
+                                        break
+                                    else:
+                                        print("Operação cancelada")
+                                        break
+                                    
+                                    break
+                                    
+                                elif idads == 2:
+                                    service.contar("idade", valor, "menor que")
+                                    cont = int(input("Deseja continuar? (1 - sim / 2 - não)"))
+                                    
+                                    if cont == 1:
+                                        service.delete_by_age(valor, "menor que")
+                                        break
+                                    else:
+                                        print("Operação cancelada")
+                                        break
+                                    
+                                    break
+                                
+                                elif idads == 3:
+                                    service.contar("idade", valor, "igual")
+                                    cont = int(input("Deseja continuar? (1 - sim / 2 - não)"))
+                                    
+                                    if cont == 1:
+                                        service.delete_by_age(valor, "igual")
+                                        break
+                                    else:
+                                        print("Operação cancelada")
+                                        break
+                                    
+                                    break
+                                
+                                else:
+                                    print("Opção inválida.")
+                                
+                        else:
+                            print("Selecione uma opção válida.")
+                            
+                    except:
+                        print("Digite um número inteiro.")
+            
+            elif opcao == 4:
+                service.list()
             
             else:
                 print("\nSelecione uma opção válida.")
