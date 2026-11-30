@@ -64,3 +64,34 @@ class DAO:
                 
         except:
             print("Erro ao executar query.")
+    
+    def contar(self, escolha: str, valor, idads: str):
+        try:
+            if escolha == "tipo":
+                self.cursor.execute("SELECT COUNT(*) FROM dragons WHERE tipo = ?", (valor,))
+                result = self.cursor.fetchone()
+                print(result, " dragões serão afetados.")
+                
+            elif escolha == "voa":
+                self.cursor.execute("SELECT COUNT(*) FROM dragons WHERE voa = ?", (valor,))
+                result = self.cursor.fetchone()
+                print(result, " dragões serão afetados.")
+                
+            else:
+                if idads == "maior que":
+                    self.cursor.execute("SELECT COUNT(*) FROM dragons WHERE idade > ?", (valor,))
+                    result = self.cursor.fetchone()
+                    print(result, " dragões serão afetados.")
+                
+                elif idads == "menor que":
+                    self.cursor.execute("SELECT COUNT(*) FROM dragons WHERE idade < ?", (valor,))
+                    result = self.cursor.fetchone()
+                    print(result, " dragões serão afetados.")
+                    
+                else:
+                    self.cursor.execute("SELECT COUNT(*) FROM dragons WHERE tipo = ?", (valor,))
+                    result = self.cursor.fetchone()
+                    print(result, " dragões serão afetados.")
+            
+        except:
+            print("Erro ao executar query.")
