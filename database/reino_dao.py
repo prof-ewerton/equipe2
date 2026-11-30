@@ -1,12 +1,15 @@
+import sqlite3
 
 
 class DAO:
 
-
-CREATE TABLE produto (
+cursor.execute("""CREATE TABLE produto (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nome TEXT NOT NULL,
-    preco REAL,
-    disponivel INTEGER,
-    categoria TEXT
-)
+    possuiMagia BOOlEAN,
+    populacao INTEGER,
+    elementoDominante TEXT
+)""")
+
+
+
