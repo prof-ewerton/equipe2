@@ -1,9 +1,6 @@
 from services.CavaleiroService import (
     create,
-    read_all,
-    read_by_id,
     update,
-    delete
 )
 
 
@@ -85,4 +82,20 @@ class Ui:
             print(f"Possui dragão: {dragao}")
             print(f"Classe: {cavaleiro[4]}")
     
-  
+    def atualizar(self):
+        
+        print("\n===== ATUALIZAR CAVALEIRO =====")
+        
+        nome = input("Insira o novo valor de nome: ")
+        nivel = input("Insira o novo valor de nível: ")
+        possuiDragao = input("Insira o novo valor de possuir dragão: ")
+        classe = input("Insira o novo valor de classe (Guerreiro, Mago, Paladino): ")
+        
+        try:
+            id = update(novo_nome, novo_nivel, novo_possuiDragao, novo_classe)
+            
+            print("\nCavaleiro atualizado")
+            
+        except ValueError as erro:
+            print(f"erro: {erro}")
+            
