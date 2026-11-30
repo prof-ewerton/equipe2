@@ -22,3 +22,11 @@ class DAO:
             
         except sqlite3.Error as erro:
             print("Erro ao ler tabela.")
+    
+    def delete(self, id: int):
+        try:
+            self.cursor.execute("DELETE FROM dragons WHERE id = ?", (id))
+            self.connection.commit()
+            print("Exclusão de registro realizada com sucesso.")
+        except sqlite3.Error as erro:
+            print("O ID informado não corresponde a nenhum registro.")

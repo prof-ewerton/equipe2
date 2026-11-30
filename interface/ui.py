@@ -47,6 +47,7 @@ class Ui:
             print("\n===== Reino dos Dragões =====")
             print("= Dragão ==")
             print("1 - Cadastrar Dragão")
+            print("2 - Deletar Dragão")
             print("0 - Sair")
             
             opcao = int(input("\nUsuário: ").strip())
@@ -104,6 +105,13 @@ class Ui:
                 dragon = Dragon(lore, idade, voa, tipo)
                 service.create(dragon)
                     
+            elif opcao == 2:
+                while true:
+                    try:
+                        id = int(input("Id do dragão a ser deletado: "))
+                    except:
+                        print("Digite um número inteiro.")
+            
             else:
                 print("\nSelecione uma opção válida.")
                 

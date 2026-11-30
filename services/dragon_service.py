@@ -9,3 +9,6 @@ class Service:
         
     def list(self):
         self.dao.list()
+    
+    def delete(self, id):
+        self.dao.delete(id)
