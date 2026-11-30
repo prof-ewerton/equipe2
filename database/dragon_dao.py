@@ -10,6 +10,7 @@ class DAO:
             self.cursor.execute("INSERT INTO dragons (lore, idade, voa, tipo) VALUES (?, ?, ?, ?)", (lore, idade, voa, tipo))
             self.connection.commit()
             print("Inserção realizada com sucesso.")
+            
         except sqlite3.Error as erro:
             print("Erro ao realizar operação.")
     
@@ -18,6 +19,10 @@ class DAO:
         try:
             self.cursor.execute("SELECT * FROM dragons")
             self.connection.commit()
+            resultados = self.cursor.fetchall()
+            for resultado in resultados:
+                print(resultado)
+            
             print("Leitura realizada com sucesso.")
             
         except sqlite3.Error as erro:
@@ -25,8 +30,37 @@ class DAO:
     
     def delete(self, id: int):
         try:
-            self.cursor.execute("DELETE FROM dragons WHERE id = ?", (id))
+            self.cursor.execute("DELETE FROM dragons WHERE id = ?", (id,))
             self.connection.commit()
             print("Exclusão de registro realizada com sucesso.")
+            
         except sqlite3.Error as erro:
             print("O ID informado não corresponde a nenhum registro.")
+            
+    def delete_by_type(self, tipo: str):
+        try:
+            self.cursor.execute("DELETE FROM dragons WHERE tipo = ?", (tipo,))
+        
+        except:
+            print("Erro ao executar query.")
+    
+    def delete_by_flyer(self, voa: bool):
+        try:
+            self.cursor.execute("DELETE FROM dragons WHERE voa = ?", (voa,))
+        
+        except:
+            print("Erro ao executar query.")
+    
+    def delete_by_age(self, idade: int, escolha: str):
+        try:
+            if escolha == "igual":
+                self.cursor.execute("DELETE FROM dragons WHERE idade = ?", (idade,))
+                
+            elif escolha == "maior que":
+                self.cursor.execute("DELETE FROM dragons WHERE idade > ?", (idade,))
+                
+            elif escolha == "menor que":
+                self.cursor.execute("DELETE FROM dragons WHERE idade < ?", (idade,))
+                
+        except:
+            print("Erro ao executar query.")
