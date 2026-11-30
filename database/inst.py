@@ -36,7 +36,13 @@ def install():
         connection.commit()
 
         print("Banco instalado com sucesso!")
-
+        
+        cursor.execute("""
+            UPDATE cavaleiro set (nome = ?, nivel = ?, possuidragao = ?, classe = ?), where id = ?
+        """)
+        
+        
+        
     finally:
         connection.close()
 
